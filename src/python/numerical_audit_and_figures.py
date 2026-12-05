@@ -473,7 +473,7 @@ def generate_figures() -> None:
     ax2.set_xticks(x)
     ax2.set_xticklabels(labels, fontsize=8.0)
     ax2.set_ylabel(r"Certified minimum McMillan degree")
-    ax2.set_title(r"(b) Calibrated Inertia Excess Over Span Bound (Thm. 4.2)")
+    ax2.set_title(r"(b) Calibrated Inertia Excess Over Span Bound (Thm. 4.3)")
     ax2.set_ylim(0, 2.75)
     ax2.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=8.0)
 
