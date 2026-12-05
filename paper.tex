@@ -46,7 +46,7 @@ A Global Memory Law Beyond Pairwise Routing}}
 
 \date{5 December 2026\\[4pt]
 \small Canonical record: \url{https://airr.science/papers/ARR-2026-1WXCVX96S68GA9VK/} (v2)\\
-\small Code \& formal verification: \url{https://github.com/lluiseriksson/orthogonal-spectral-fanout-memory-v2} (tag \texttt{v1.0.0})}
+\small Code \& formal verification: \url{https://github.com/lluiseriksson/orthogonal-spectral-fanout-memory-v2} (tag \texttt{v1.0.1})}
 
 \begin{document}
 \maketitle
@@ -59,7 +59,7 @@ P_0 = \bigl(C - \lambda_{\min}(C) I_L\bigr) \otimes I_k,
 \]
 and a lurking-isometry unitary colligation; consequently $\lambda_{\min}(C)$ is strictly simple for every distinct $L$-tuple on $\T$. For regular-polygon nodes, $\spec P_0 = \{0, 1, \dots, L-1\}$ repeated $k$ times, and an explicit zero-eigendecomposition finite-impulse-response Givens--delay paraunitary lattice attains degree $k(L-1)$ with constant Wigner--Smith delay trace $k(L-1)$.
 
-Beyond exact orthogonality, we prove an exact inertia--centered-frame identity: for calibrated isometric frames $W_1, \dots, W_L$ with block Gram matrix $G = [W_i^* W_j]$ and mean $\bar{W} = L^{-1}\sum_{i=1}^L W_i$, $\nu_-(J_L \otimes I_k - G) = \rank([W_2 - W_1, \dots, W_L - W_1])$ and $\nu_+(J_L \otimes I_k - G) = \rank(I_k - \bar{W}^* \bar{W})$, strictly exceeding the gauge-independent span bound $\rank G - k$ by $+k$ on balanced zero-mean frames. On the open region $\|G - I_{Lk}\| < 1$, the Pick--Stein formulation supplies the explicit Weyl spectral margin $1 - \|G - I_{Lk}\|$, yielding both a fail-closed noisy calibrated-frame certificate and a gauge-invariant noisy Gram subspace certificate. Finally, a self-contained proof of the $k\pi$ positive-generator Grassmann speed limit shows that summing endpoint-only geodesic bounds certifies only $\lceil kL/2 \rceil$ states (exact excess winding action $\pi k(L-2)$, asymptotic factor-$2$ shortfall). Core theorems and witnesses are verified in zero-Mathlib Lean~4.36.0 (25 theorems, 0~\texttt{sorry}, 0 custom axioms), an AST-audited zero-float SymPy verifier, and a deterministic numerical audit.
+Beyond exact orthogonality, we prove an exact inertia--centered-frame identity: for calibrated isometric frames $W_1, \dots, W_L$ with block Gram matrix $G = [W_i^* W_j]$ and mean $\bar{W} = L^{-1}\sum_{i=1}^L W_i$, $\nu_-(J_L \otimes I_k - G) = \rank([W_2 - W_1, \dots, W_L - W_1])$ and $\nu_+(J_L \otimes I_k - G) = \rank(I_k - \bar{W}^* \bar{W})$, strictly exceeding the gauge-independent span bound $\rank G - k$ by $+k$ on balanced zero-mean frames. On the open region $\|G - I_{Lk}\| < 1$, the Pick--Stein formulation supplies the explicit Weyl spectral margin $1 - \|G - I_{Lk}\|$, yielding both a fail-closed noisy calibrated-frame certificate and a gauge-invariant noisy Gram subspace certificate. Finally, a self-contained proof of the $k\pi$ positive-generator Grassmann speed limit shows that summing endpoint-only geodesic bounds certifies only $\lceil kL/2 \rceil$ states (exact excess winding action $\pi k(L-2)$, asymptotic factor-$2$ shortfall). Scaling and action-gap laws, Weyl fail-closed monotonicity, abstract negative-inertia disjointness, all-$L$ displacement negative definiteness, and exact $\mathbb{Q}[i]$ witnesses are machine-checked in standalone zero-Mathlib Lean~4.36.0 (25 theorems, 0~\texttt{sorry}, 0 custom axioms), alongside an AST-audited zero-float SymPy verifier and deterministic numerical audit.
 \end{abstract}
 
 \noindent\textbf{Keywords:} rational inner matrix; McMillan degree; boundary Nevanlinna--Pick interpolation; Stein identity; matrix inertia; Wigner--Smith delay; spectral routing; passive network.
@@ -106,7 +106,7 @@ This v2 manuscript establishes five linked results, accompanied by machine-check
 \section{Setup and the boundary Pick rank}
 \label{sec:setup}
 
-Let $L \ge 2$, $k \ge 1$, and $N \ge k$, and let $\zeta_1, \dots, \zeta_L \in \T$ be pairwise distinct boundary frequencies. Let $X \in \C^{N \times k}$ be an isometry ($X^* X = I_k$), and let $Y_1, \dots, Y_L \subset \C^N$ be $k$-dimensional target subspaces. We seek a square $N \times N$ finite rational-inner transfer matrix $S(z)$ (rational, analytic on $\D$, unitary on $\T$, and regular at all nodes $\zeta_1, \dots, \zeta_L$) satisfying
+Let $L \ge 2$, $k \ge 1$, and $N \ge k$, and let $\zeta_1, \dots, \zeta_L \in \T$ be pairwise distinct boundary frequencies. Let $X \in \C^{N \times k}$ be an isometry ($X^* X = I_k$), and let $Y_1, \dots, Y_L \subset \C^N$ be $k$-dimensional target subspaces. We seek a square $N \times N$ finite rational-inner transfer matrix $S(z)$ (rational, analytic on $\D$, and unitary a.e.\ on $\T$; note that boundedness $\|S(e^{i\theta})\| = 1$ a.e.\ on $\T$ automatically rules out boundary poles, so every finite rational-inner $S$ is analytic on an open neighborhood of the closed unit disk $\overline{\D} = \{z \in \C : |z| \le 1\}$, and in particular regular everywhere on $\T$) satisfying
 \begin{equation}
 \label{eq:subspace-interp}
 S(\zeta_i)\,\ran X = Y_i, \qquad i = 1, \dots, L.
@@ -201,7 +201,7 @@ We present two complementary passive necessity proofs below (a third, purely alg
 
 \begin{lemma}[One minor has only one degree budget]
 \label{lem:minor-zero}
-Let $S$ be an $N \times N$ finite rational-inner matrix of McMillan degree $n$, regular on $\T$, and let $U, V \in \C^{N \times k}$ be fixed isometries. If $f(z) = \det(U^* S(z) V)$ is not identically zero, its zeros in $\overline{\D}$ (in particular on $\T$) have total multiplicity at most $n$.
+Let $S$ be an $N \times N$ finite rational-inner matrix of McMillan degree $n$ (hence analytic on a neighborhood of the closed unit disk $\overline{\D} = \{z \in \C : |z| \le 1\}$), and let $U, V \in \C^{N \times k}$ be fixed isometries. If $f(z) = \det(U^* S(z) V)$ is not identically zero, its zeros in the closed unit disk $\overline{\D}$ (in particular on $\T$) have total multiplicity at most $n$.
 \end{lemma}
 
 \begin{proof}
@@ -267,7 +267,7 @@ First, we make explicit the purely algebraic realization-rank lower bound that r
 
 \begin{proposition}[Algebraic realization-rank bound for arbitrary rational matrices]
 \label{prop:alg-rank}
-Let $S(z) = D + z C_0 (I_n - zA)^{-1} B$ be \emph{any} (not necessarily passive or inner) rational $N \times N$ matrix of McMillan degree $n$, regular at distinct points $\zeta_1, \dots, \zeta_L \in \C$, satisfying $S(\zeta_i) X = W_i$ for $i = 1, \dots, L$. Then
+Let $S(z)$ be \emph{any} (not necessarily passive, inner, or regular at $z = 0$) rational $N \times N$ matrix of McMillan degree $n$, regular at distinct points $\zeta_1, \dots, \zeta_L \in \C$, satisfying $S(\zeta_i) X = W_i$ for $i = 1, \dots, L$. Then
 \begin{equation}
 \label{eq:alg-rank-bound}
 n \ge \min_{M \in \C^{N \times k}} \rank\bigl([W_1 - M, \dots, W_L - M]\bigr) = \rank(W_c) = \rank\bigl([W_2 - W_1, \dots, W_L - W_1]\bigr).
@@ -280,7 +280,11 @@ n \ge \rank G - k = \dim\Span(Y_1, \dots, Y_L) - k.
 \end{proposition}
 
 \begin{proof}
-For each $i$, $W_i - D X = \zeta_i C_0 (I_n - \zeta_i A)^{-1} B X$ has column space contained in $\ran C_0$, whose dimension is at most $n$. Hence $\rank([W_1 - DX, \dots, W_L - DX]) \le n$, proving the first inequality in \eqref{eq:alg-rank-bound}. Let $\mathcal{U} := \ran(J_L \otimes I_k) = \{\one \otimes v : v \in \C^k\}$, so $\mathcal{U}^\perp = \ker(\one^* \otimes I_k)$ and $P_{\mathcal{U}^\perp} = I_{Lk} - \frac{1}{L} J_L \otimes I_k$. For any $M \in \C^{N \times k}$, $(W - M(\one^* \otimes I_k))|_{\mathcal{U}^\perp} = W|_{\mathcal{U}^\perp} = W_c|_{\mathcal{U}^\perp}$, so $\rank(W - M(\one^* \otimes I_k)) \ge \rank(W_c)$, with equality achieved at both $M = \bar{W}$ and $M = W_1$ (since $W_j - \bar{W} = (W_j - W_1) - L^{-1}\sum_\ell(W_\ell - W_1)$ and $W_j - W_1 = (W_j - \bar{W}) - (W_1 - \bar{W})$). Finally, since $\rank(M(\one^* \otimes I_k)) \le k$, $\rank(W_c) \ge \rank W - k = \rank G - k = \dim\Span(Y_1, \dots, Y_L) - k$.
+Since $S$ has finitely many poles, pick any finite point $z_0 \in \C$ where $S$ is regular (e.g.\ $z_0 = 0$ whenever $S$ is regular at $0$). Translating the variable via $w = z - z_0$ preserves McMillan degree $n$ and regularity at $\zeta_1, \dots, \zeta_L$, yielding a minimal state-space realization centered at $z_0$ of dimension $n$:
+\[
+S(z) = D + (z - z_0) C_0 \bigl(I_n - (z - z_0) A\bigr)^{-1} B,
+\]
+with $I_n - (\zeta_i - z_0) A$ invertible for every $i = 1, \dots, L$. Thus $W_i - D X = (\zeta_i - z_0) C_0 (I_n - (\zeta_i - z_0) A)^{-1} B X$ has column space contained in $\ran C_0$, whose dimension is at most $n$. Hence $\rank([W_1 - DX, \dots, W_L - DX]) \le n$, proving the first inequality in \eqref{eq:alg-rank-bound}. Let $\mathcal{U} := \ran(J_L \otimes I_k) = \{\one \otimes v : v \in \C^k\}$, so $\mathcal{U}^\perp = \ker(\one^* \otimes I_k)$ and $P_{\mathcal{U}^\perp} = I_{Lk} - \frac{1}{L} J_L \otimes I_k$. For any $M \in \C^{N \times k}$, $(W - M(\one^* \otimes I_k))|_{\mathcal{U}^\perp} = W|_{\mathcal{U}^\perp} = W_c|_{\mathcal{U}^\perp}$, so $\rank(W - M(\one^* \otimes I_k)) \ge \rank(W_c)$, with equality achieved at both $M = \bar{W}$ and $M = W_1$ (since $W_j - \bar{W} = (W_j - W_1) - L^{-1}\sum_\ell(W_\ell - W_1)$ and $W_j - W_1 = (W_j - \bar{W}) - (W_1 - \bar{W})$). Finally, since $\rank(M(\one^* \otimes I_k)) \le k$, $\rank(W_c) \ge \rank W - k = \rank G - k = \dim\Span(Y_1, \dots, Y_L) - k$.
 \end{proof}
 
 Next, we derive the general Pick--Stein negative-inertia obstruction inside the rational-inner class and prove that its exact negative inertia coincides identically with $\rank(W_c)$ while encoding the obstruction in a $1$-Lipschitz Hermitian spectrum.
@@ -435,10 +439,11 @@ The constant $k\pi$ is tight, attained by $S(e^{i\theta}) = I_N + (e^{i\theta} -
 \end{lemma}
 
 \begin{proof}
-Define the relative unitary curve $U(\theta) := S(e^{i\theta_a})^* S(e^{i\theta})$ on $[\theta_a, \theta_b]$, so $U(\theta_a) = I_N$, $U'(\theta) = i U(\theta) Q(\theta)$, and orthogonality of the endpoint $k$-planes reads $X^* U(\theta_b) X = 0$. Because $U(\theta)$ is a real-analytic one-parameter family of unitary (hence normal) matrices on the real interval $[\theta_a, \theta_b]$, Rellich's theorem \cite[Ch.~II, \S 6.2]{Kato1995} supplies real-analytic eigenphases $\mu_1(\theta), \dots, \mu_N(\theta) \in \R$ and a real-analytic orthonormal eigenbasis $u_1(\theta), \dots, u_N(\theta)$ of $\C^N$ such that
+Define the relative unitary curve $U(\theta) := S(e^{i\theta_a})^* S(e^{i\theta})$ on $[\theta_a, \theta_b]$, so $U(\theta_a) = I_N$, $U'(\theta) = i U(\theta) Q(\theta)$, and orthogonality of the endpoint $k$-planes reads $X^* U(\theta_b) X = 0$. Around any $\theta_0 \in [\theta_a, \theta_b]$, pick $\alpha \in \R$ such that $-e^{i\alpha} \notin \spec U(\theta_0)$. On a neighborhood of $\theta_0$, the Cayley transform
 \[
-U(\theta) u_j(\theta) = e^{i\mu_j(\theta)} u_j(\theta), \qquad \mu_j(\theta_a) = 0, \qquad j = 1, \dots, N.
+K(\theta) := i \bigl(e^{-i\alpha} U(\theta) + I_N\bigr)^{-1} \bigl(e^{-i\alpha} U(\theta) - I_N\bigr)
 \]
+is a real-analytic one-parameter family of Hermitian matrices. By Rellich's theorem \cite[Ch.~II, \S 6.2]{Kato1995}, $K(\theta)$ admits local real-analytic eigenvalues $\kappa_1(\theta), \dots, \kappa_N(\theta) \in \R$ and a real-analytic orthonormal eigenbasis $u_1(\theta), \dots, u_N(\theta)$, which pull back to real-analytic eigenphases $\mu_j(\theta) = \alpha + 2\arctan \kappa_j(\theta)$ of $U(\theta)$ satisfying $U(\theta) u_j(\theta) = e^{i\mu_j(\theta)} u_j(\theta)$. By compactness of $[\theta_a, \theta_b]$ and unique analytic continuation of eigenbranches across overlapping neighborhoods, these branches extend globally as real-analytic functions $\mu_1(\theta), \dots, \mu_N(\theta) \in \R$ and $u_1(\theta), \dots, u_N(\theta)$ on $[\theta_a, \theta_b]$ with $\mu_j(\theta_a) = 0$.
 Differentiating this eigenvalue identity and taking the inner product with $u_j(\theta)$ gives
 \[
 u_j(\theta)^* U'(\theta) u_j(\theta) + u_j(\theta)^* U(\theta) u_j'(\theta) = i \mu_j'(\theta) e^{i\mu_j(\theta)} + e^{i\mu_j(\theta)} u_j(\theta)^* u_j'(\theta).
@@ -545,11 +550,11 @@ For arbitrary \emph{non-uniform} distinct nodes $\zeta_1, \dots, \zeta_L \in \T$
 \section{Formal verification and reproducible implementation audit}
 \label{sec:verification}
 
-All core theorems are independently audited at three complementary layers, archived in the public MIT repository \url{https://github.com/lluiseriksson/orthogonal-spectral-fanout-memory-v2} (tag \texttt{v1.0.0}):
+All core theorems and algebraic witnesses are independently audited at three complementary layers, archived in the public MIT repository \url{https://github.com/lluiseriksson/orthogonal-spectral-fanout-memory-v2} (tag \texttt{v1.0.1}):
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
 \item \textbf{Standalone zero-Mathlib Lean~4.36.0 formalization} (\nolinkurl{lean/OrthogonalFanoutMemoryV2.lean}).
-Compiled with \nolinkurl{lean -DwarningAsError=true} and audited via \nolinkurl{lean/AuditAxioms.lean}: 25 theorems verified with \textbf{0~\texttt{sorry}}, \textbf{0 warnings}, \textbf{0~\texttt{native\_decide}}, and \textbf{0 custom axioms} (standard Lean core axioms \texttt{[propext, Classical.choice, Quot.sound]} only). The formalization proves: (i)~the all-$(L,k)$ pairwise ratio, exact excess winding action $2k(L-1) - kL = k(L-2)$, global dominance over $\lceil kL/2\rceil$, and strict dominance for $L \ge 4$ and $(L=3, k\ge 2)$; (ii)~abstract negative-definite subspace disjointness from $\ker B$, all-$L$ negative definiteness of $J_L - I_L$ on $\one^\perp$ with explicit $(L-1)$-vector basis $e_0 - e_j$, and list-level fail-closed Weyl monotonicity (Corollaries~\ref{cor:noisy-inertia}--\ref{cor:noisy-gram}); and (iii)~exact $\mathbb{Q}[i]$ kernel-checked witnesses for $L = 4$ regular-polygon $P_0$ (Stein identity, exact Fourier eigenvalues $\{3,2,1,0\}$, rank-$3$ PSD Gram factorization), non-uniform Pythagorean unit-circle nodes $\{1, \frac{3+4i}{5}, -1\}$, and the minimal degree-$1$ transfer $S_2(z)$.
+Compiled with \texttt{lean -DwarningAsError=true} and audited via \nolinkurl{lean/AuditAxioms.lean}: 25 theorems verified with \textbf{0~\texttt{sorry}}, \textbf{0 warnings}, \textbf{0~\texttt{native\_decide}}, and \textbf{0 custom axioms} (standard Lean core axioms \texttt{[propext, Classical.choice, Quot.sound]} only). The formalization proves: (i)~the all-$(L,k)$ pairwise ratio, exact excess winding action $2k(L-1) - kL = k(L-2)$, global dominance over $\lceil kL/2\rceil$, and strict dominance for $L \ge 4$ and $(L=3, k\ge 2)$; (ii)~abstract negative-definite subspace disjointness from $\ker B$, all-$L$ negative definiteness of $J_L - I_L$ on $\one^\perp$ with explicit $(L-1)$-vector basis $e_0 - e_j$, and list-level fail-closed Weyl monotonicity (Corollaries~\ref{cor:noisy-inertia}--\ref{cor:noisy-gram}); and (iii)~exact $\mathbb{Q}[i]$ kernel-checked witnesses for $L = 4$ regular-polygon $P_0$ (Stein identity, exact Fourier eigenvalues $\{3,2,1,0\}$, rank-$3$ PSD Gram factorization), non-uniform Pythagorean unit-circle nodes $\{1, \frac{3+4i}{5}, -1\}$, and the minimal degree-$1$ transfer $S_2(z)$.
 
 \item \textbf{AST-audited zero-float exact SymPy verifier} (\nolinkurl{src/python/verify_zero_float.py}).
 Checked by \nolinkurl{src/python/ast_zero_float_audit.py} (0 floating-point literals, 0~\texttt{float}/\texttt{evalf} calls, 0 floating-point imports). Verifies:
@@ -608,7 +613,7 @@ Our theorems apply to square finite rational-inner transfers, distinct boundary 
 Pairwise spectral routing is not compositional. At $L \ge 2$ distinct frequencies, routing one $k$-channel input to $L$ mutually orthogonal $k$-planes inside a passive lossless network costs exactly $k(L-1)$ internal states, even though every pair costs only $k$. The law is spacing-independent, attained in closed form by $P_0 = (C - \lambda_{\min}(C) I_L)\otimes I_k$ (and by an explicit FIR Givens--delay lattice on regular polygons), and illuminates the exact interplay between algebraic realization rank, $1$-Lipschitz Pick--Stein negative inertia, and quantized Wigner--Smith delay action. Two sharp open problems remain: characterizing exact passive minimal degree for general non-orthogonal Gram matrices $G$, and integrating the multi-node Pick--Stein inertia coordinate with full multi-arc delay action regions.
 
 \paragraph{Data, code, and formal verification availability.}
-The canonical version of this manuscript is archived at \url{https://airr.science/papers/ARR-2026-1WXCVX96S68GA9VK/}. The standalone Lean~4.36.0 formalization (\nolinkurl{lean/OrthogonalFanoutMemoryV2.lean}, \nolinkurl{lean/AuditAxioms.lean}), AST-audited zero-float SymPy verifier (\nolinkurl{src/python/verify_zero_float.py}), deterministic numerical audit and figure generator (\nolinkurl{src/python/numerical_audit_and_figures.py}), frozen JSON outputs (\nolinkurl{data/}), and pytest suite (\nolinkurl{tests/test_orthogonal_fanout_v2.py}) are publicly released under the MIT license at \url{https://github.com/lluiseriksson/orthogonal-spectral-fanout-memory-v2} (tag \texttt{v1.0.0}).
+The canonical version of this manuscript is archived at \url{https://airr.science/papers/ARR-2026-1WXCVX96S68GA9VK/}. The standalone Lean~4.36.0 formalization (\nolinkurl{lean/OrthogonalFanoutMemoryV2.lean}, \nolinkurl{lean/AuditAxioms.lean}), AST-audited zero-float SymPy verifier (\nolinkurl{src/python/verify_zero_float.py}), deterministic numerical audit and figure generator (\nolinkurl{src/python/numerical_audit_and_figures.py}), frozen JSON outputs (\nolinkurl{data/}), and pytest suite (\nolinkurl{tests/test_orthogonal_fanout_v2.py}) are publicly released under the MIT license at \url{https://github.com/lluiseriksson/orthogonal-spectral-fanout-memory-v2} (tag \texttt{v1.0.1}).
 
 \appendix
 
