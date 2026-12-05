@@ -7,7 +7,7 @@ editor@airr.science
 5 December 2026
 Canonical record: https://airr.science/papers/ARR-2026-1WXCVX96S68GA9VK/ (v2)
 Code & formal verification:
-https://github.com/lluiseriksson/orthogonal-spectral-fanout-memory-v2 (tag v1.0.3)
+https://github.com/lluiseriksson/orthogonal-spectral-fanout-memory-v2 (tag v1.0.4)
 Abstract
 A passive lossless network may route one k-dimensional input channel (k≥ 1) to different
 output subspaces at L ≥ 2 distinct boundary frequencies ζ1,...,ζL ∈ T. For mutually
@@ -33,18 +33,18 @@ strictly exceeds the span bound rank G−k = k(L− 2) by +k.
 For general calibrated isometric frames W1,...,WL with Gram matrix G = [W ∗ i Wj ] and
 mean ¯W = L−1 ∑L i=1 Wi, we prove the exact inertia–centered-frame identity ν−(JL ⊗Ik −G) =
 rank([W2 −W1,...,WL −W1]) and ν+(JL ⊗Ik −G) = rank(Ik − ¯W ∗ ¯W ). On the open region
-∥G−ILk∥< 1, the Pick–Stein Hermitian formulation supplies the explicit Weyl spectral margin
-1−∥G−ILk∥, yielding both a fail-closed noisy calibrated-frame certificate and a gauge-invariant
-noisy Gram subspace certificate. For regular-polygon nodes, spec P0 = {0, 1,...,L− 1}
-repeated k times, and a closed-form finite-impulse-response Givens–delay paraunitary lattice
-attains degree k(L− 1) with constant Wigner–Smith delay trace k(L− 1). Finally, a self-
-contained Rellich–Cayley proof of the kπ positive-generator Grassmann speed limit shows
-that summing endpoint-only arc bounds certifies only ⌈kL/2⌉ states (excess winding action
-πk(L− 2), asymptotic factor-2 shortfall). Scaling and action-gap laws, Weyl fail-closed
-monotonicity, abstract negative-inertia disjointness, all-L displacement negative definiteness,
-and exact Q[i] witnesses are machine-checked in standalone zero-Mathlib Lean 4.36.0 (25
-theorems, 0 sorry, 0 custom axioms), alongside an AST-audited zero-float SymPy verifier
-and deterministic numerical audit.
+∥G−ILk∥ < 1, the Pick–Stein Hermitian formulation supplies the explicit Weyl spectral
+margin 1 −∥G−ILk∥ and a fail-closed noisy calibrated-frame certificate; independently,
+Weyl’s inequality applied directly to G yields a global gauge-invariant noisy Gram subspace
+certificate. For regular-polygon nodes, spec P0 = {0, 1,...,L− 1} repeated k times, and a
+closed-form finite-impulse-response Givens–delay paraunitary lattice attains degree k(L− 1)
+with constant Wigner–Smith delay trace k(L− 1). Finally, a self-contained Rellich–Cayley
+proof of the kπ positive-generator Grassmann speed limit shows that summing endpoint-only
+arc bounds certifies only ⌈kL/2⌉ states (excess winding action πk(L− 2), asymptotic factor-2
+shortfall). Scaling and action-gap laws, Weyl fail-closed monotonicity, abstract negative-inertia
+disjointness, all-L displacement negative definiteness, and exact Q[i] witnesses are machine-
+checked in standalone zero-Mathlib Lean 4.36.0 (25 theorems, 0 sorry, 0 custom axioms),
+alongside an AST-audited zero-float SymPy verifier and deterministic numerical audit.
 Keywords: rational inner matrix; McMillan degree; boundary Nevanlinna–Pick interpolation;
 Stein identity; matrix inertia; Wigner–Smith delay; spectral routing; passive network.
 1
@@ -57,7 +57,7 @@ Consider one fixed k-dimensional input subspace (k≥ 1) observed at L≥ 2 dist
 on the unit circle T = {z∈ C : |z| = 1}. At each frequency ζi, a passive lossless transfer matrix
 S(z) sends the input subspace to a prescribed k-dimensional output subspace Yi ⊂ CN. The
 two-node problem (L = 2) is governed by canonical angles, proper-delay action, and a finite
-rational degree [9, 10]. Here we determine the exact minimal McMillan degree for orthogonal
+rational degree [10, 11]. Here we determine the exact minimal McMillan degree for orthogonal
 and constant-overlap L-way spectral fan-out and quantify the exact separation between global
 multi-node compatibility, pairwise restrictions, and summed endpoint-only Grassmann speed
 limits.
@@ -80,14 +80,14 @@ Pick–Stein displacement JL ⊗Ik −G converts the obstruction into a 1-Lipsch
 margin for fail-closed noisy certification and links McMillan degree directly to the quantized
 Wigner–Smith delay integral.
 Boundary matrix interpolation, minimal rational interpolation, Pick matrices, lurking isome-
-tries, and their rank–degree correspondence are classical [3, 5, 8, 6, 4, 13]. Subspace all-pass
-interpolation and nodewise group-delay design are also established [7]. Table 1 delineates the
-scope of classical ingredients versus the explicit contributions proved here. Proposition 2.1 is a
-finite-dimensional corollary of classical boundary realization theory [8], stated in frame-quotient
-form with a self-contained lurking-isometry and boundary-regularity proof; our priority claim
-is restricted to the explicit orthogonal fan-out specialization, the closed-form completion and
-FIR Givens–delay lattice, the exact inertia–centered-frame identity, the operator-norm noisy
-certificates, and the exact pairwise and Grassmann action gaps.
+tries, and their rank–degree correspondence are classical [3, 5, 6, 9, 7, 4, 14], as are paraunitary
+FIR filter-bank lattices [21]. Subspace all-pass interpolation and nodewise group-delay design
+are also established [8]. Table 1 delineates the scope of classical ingredients versus the explicit
+contributions proved here. Proposition 2.1 is a finite-dimensional corollary of classical boundary
+realization theory [9], stated in frame-quotient form with a self-contained lurking-isometry and
+boundary-regularity proof; our priority claim is restricted to the explicit orthogonal fan-out special-
+ization, the closed-form completion and FIR Givens–delay lattice, the exact inertia–centered-frame
+identity, the operator-norm noisy certificates, and the exact pairwise and Grassmann action gaps.
 Contributions. This v2 manuscript establishes five linked results, accompanied by machine-
 checked Lean 4.36.0 and zero-float SymPy certificates:
 1. Exact global fan-out memory laws (Theorems 3.1, 3.4, and Corollary 3.3). Orthogonal L-way
@@ -104,24 +104,24 @@ For any calibrated isometric frames W1,...,WL with Gram matrix G, ν−(JL ⊗Ik
 
 --- Page 3 ---
 Source Established ingredient Added here
-Bolotnikov–Dym [8] Boundary matrix Schur interpola-
+Bolotnikov–Dym [9] Boundary matrix Schur interpola-
 tion, Stein identity, and realizations
 Exact k(L− 1) orthogonal fan-out
 completion, simple λmin(C), and ex-
 act inertia–centered-frame identity
 Ball–Kim; Gombani–
-Michaletzky [6, 13]
+Michaletzky [7, 14]
 McMillan-degree analysis for general
 rational interpolants
 Spacing-independent closed formula
 and zero-optimization regular-
 polygon synthesis
-Bharath et al. [7] Subspace all-pass synthesis and pos-
+Bharath et al. [8] Subspace all-pass synthesis and pos-
 itive group-delay optimization
 Unbounded L−1 separation between
 largest pair task and joint task
-Preceding resource laws [9,
-10, 11, 12]
+Preceding resource laws
+[10, 11, 12, 13]
 Exact or robust one-arc action and
 calibration degree costs
 Global multi-node compatibility
@@ -152,15 +152,15 @@ out boundary poles, so every finite rational-inner S is analytic on an open neig
 closed unit disk D = {z∈ C : |z|≤ 1}, and in particular regular everywhere on T) satisfying
 S(ζi) ran X = Yi, i = 1,...,L. (1)
 Its McMillan degree n = degMcM S is the state dimension of a minimal discrete-time conservative
-unitary realization [16, 8, 14, 1]. For square rational-inner matrices, degMcM S coincides with the
+unitary realization [17, 9, 15, 1]. For square rational-inner matrices, degMcM S coincides with the
 degree of the scalar inner function det S(z) and with the exact number of rank-one Blaschke–
-Potapov factors in a reduced factorization [17, 1].
+Potapov factors in a reduced factorization [18, 1].
 Choose isometric target frames Y fr i ∈ CN×k with ran Y fr i = Yi and endpoint unitary gauges
 Vi ∈ U(k), and set Wi := Y fr i Vi. Then W∗ i Wi = Ik, and the calibrated frame interpolation
 problem is
 S(ζi)X = Wi, i = 1,...,L. (2)
 Boundary tangential Nevanlinna–Pick theory for pure boundary-value data (without prescribed
-angular derivatives, which would otherwise fix the diagonal blocks [8, Ch. 3]) leaves the Hermitian
+angular derivatives, which would otherwise fix the diagonal blocks [9, Ch. 3]) leaves the Hermitian
 3
 
 --- Page 4 ---
@@ -217,18 +217,19 @@ than 1. Consequently I−z~A is invertible for all z∈ D, the transfer matrix
 S(z) = D + z~C0(I−z~A)−1 ~B (8)
 is rational inner and regular everywhere on T, and (7) projected onto E⊥ gives S(ζi)X = Wi for
 all i. Its state dimension dim E⊥≤r bounds degMcM S ≤r.
-Conversely, let S be any degree-n square rational-inner interpolant regular at ζ1,...,ζL, with
-minimal unitary realization (8) of state dimension n (regularity on T and minimality guarantee
-ρ(A) < 1). A direct algebraic identity for unitary colligations yields the reproducing kernel
-IN −S(z)∗S(w)
-1 − ¯zw = B∗(In − ¯zA∗)−1(In −wA)−1B, z,w∈ D. (9)
-Since In −ζiA is invertible at every node, taking nontangential limits (z,w) → (ζi,ζj) and
-compressing by X defines Fi := (In −ζiA)−1BX ∈ Cn×k and the positive semidefinite block
-matrix Pij := F∗ i Fj, which has rank P ≤n and satisfies (3) for i̸= j. Thus the minimum in (5)
-is at most n.
+Conversely, let S be any degree-n square rational-inner interpolant, which is automatically
+regular on T and therefore admits a minimal discrete-time unitary realization (8)of state dimension
 4
 
 --- Page 5 ---
+n with ρ(A) < 1 [9, 1]. A direct algebraic identity for unitary colligations yields the reproducing
+kernel
+IN −S(z)∗S(w)
+1 − ¯zw = B∗(In − ¯zA∗)−1(In −wA)−1B, z,w∈ D. (9)
+Because ρ(A) < 1, (In−zA)−1 is analytic on a neighborhood of D, so evaluating the boundary limit
+(z,w) → (ζi,ζj) directly at (ζi,ζj) and compressing by X defines Fi := (In −ζiA)−1BX ∈ Cn×k
+and the positive semidefinite block matrix Pij := F∗ i Fj, which has rank P ≤n and satisfies (3)
+for i̸= j. Thus the minimum in (4) (and hence (5)) is at most n.
 3 Exact orthogonal fan-out memory law
 We now specialize to mutually orthogonal target k-planes Y1,...,YL ⊂ CN (requiring N ≥Lk):
 W∗ i Wj = δijIk, i,j ∈{1,...,L}. (10)
@@ -251,7 +252,7 @@ D = {z∈ C : |z|≤ 1}), and let U,V ∈ CN×k be fixed isometries. If f(z) = d
 identically zero, its zeros in the closed unit disk D (in particular on T) have total multiplicity at
 most n.
 Proof. Factor S(z), up to constant unitaries, as a product of n rank-one Blaschke–Potapov
-factors Fℓ(z) = IN + (bℓ(z) − 1)pℓ (rank pℓ = 1, bℓ a degree-one scalar Blaschke factor) [17, 1].
+factors Fℓ(z) = IN + (bℓ(z) − 1)pℓ (rank pℓ = 1, bℓ a degree-one scalar Blaschke factor) [18, 1].
 Holding all other factors fixed, U∗S(z)V depends on bℓ(z) through a rank-one affine perturbation
 M0 + bℓ(z)uv∗. By the Leibniz expansion of the determinant (Appendix A), det(M0 + tuv∗) is
 affine in t. Hence f(z) is multiaffine in (b1(z),...,bn(z)). Clearing the n degree-one denominators
@@ -265,15 +266,15 @@ fi ̸≡ 0. At every other node ζj (j ̸= i), orthogonality (10) forces W∗ i 
 H(z) := W∗ i S(z)X is analytic near ζj and H(ζj) = 0, we may factor H(z) = (z−ζj) ~H(z) with ~H analytic at ζj, so fi(z) = (z−ζj)k det ~H(z) vanishes to order at least k at ζj (Appendix A).
 Summing over the L− 1 distinct nodes ζj ̸= ζi gives total zero multiplicity at least k(L− 1). By
 Lemma 3.2, n = degMcM S ≥k(L− 1).
+5
+
+--- Page 6 ---
 Pick–Stein proof, sufficiency, and simplicity in Theorem 3.1. Let Z := diag(ζ1Ik,...,ζLIk) and
 JL := 11∗∈ CL×L. For any admissible Pick completion P obeying (3) and (10), the (i,j) block
 of P −Z∗PZ equals (1 − ¯ζiζj)Pij, which is 0 for i = j and Ik for i̸= j. Therefore
 P −Z∗PZ = (JL −IL) ⊗Ik. (13)
 The Hermitian matrix JL −IL has eigenvalue L− 1 > 0 on span{1} and eigenvalue −1 with
 multiplicity L− 1 on 1⊥. Hence the right-hand side of (13) has negative inertia ν− = k(L− 1).
-5
-
---- Page 6 ---
 By Lemma B.1 (Appendix B), for any A,B ⪰ 0 we have ν−(A−B) ≤ rank B. Applying this to
 A = P ⪰ 0 and B = Z∗PZ ⪰ 0 gives
 rank P = rank(Z∗PZ) ≥ν− ( (JL −IL) ⊗Ik ) = k(L− 1). (14)
@@ -330,6 +331,9 @@ attained by the scaled canonical Pick completion P0(α) := (1 −α)
 C−λmin(C)IL
 )
 ⊗Ik ⪰ 0.
+6
+
+--- Page 7 ---
 3. For every α∈
 (
 − 1 L−1 , 1 ) , the exact minimum degree k(L−1) holds gauge-independently for the
@@ -337,10 +341,10 @@ subspace-only problem (1) (Yi = ran Wi), even though ∥G(α) −ILk∥ = (L− 
 open-ball threshold 1 whenever |α|≥ (L−1)−1 and grows unboundedly with L. At the balanced
 simplex endpoint α = − 1 L−1 (where ∑L i=1 Wi = 0 and dim span(Y1,...,YL) = k(L− 1)), the
 calibrated passive minimum degree k(L− 1) strictly exceeds the gauge-independent span bound
-rank G−k = k(L− 2) by +k.
-6
-
---- Page 7 ---
+rank G−k = k(L− 2) by +k. (This +k excess is specific to calibrated frame interpolation
+S(ζi)X = Wi: for L = 2 and α = −1, where W2 = −W1, the uncalibrated subspace problem
+S(ζi) ran X = ran W1 is solved by the constant degree-0 transfer S(z) ≡IN, whereas calibrated
+phase inversion requires degree k.)
 Proof. The scalar matrix (1 −α)IL + αJL has eigenvalues 1 −α> 0 (multiplicity L− 1, on 1⊥)
 and 1 + (L− 1)α ≥ 0 (multiplicity 1, on span{1}, strictly positive for α > − 1 L−1 and zero at
 α = − 1 L−1 ). Factoring G(α) = W∗W with W = [W1,...,WL] ∈ CN×Lk produces the isometric
@@ -388,18 +392,18 @@ In particular, if S(ζi) ran X = Yi for k-dimensional subspaces Yi = ran Y fr i 
 independently of the invertible basis matrices Mi ∈ GLk(C) in S(ζi)X = Y fr i Mi (and of any
 isometric frame choice for G = [(Y fr i )∗Y fr j ]),
 n≥ rank G−k = dim span(Y1,...,YL) −k. (21)
+7
+
+--- Page 8 ---
 Proof. Since S has finitely many poles in C ∪{∞}, pick any finite point z0 ∈ C \{ζ1,...,ζL}
 where S is regular. The Möbius change of variable w = (z−z0)−1 maps z0 to ∞, preserves
-McMillan degree n (including any pole of S at ∞ [16, 3]), and makes ~S(w) := S(z0 + w−1) proper
+McMillan degree n (including any pole of S at ∞ [17, 3]), and makes ~S(w) := S(z0 + w−1) proper
 at ∞. Writing a minimal state-space realization ~S(w) = D + C0(wIn −A)−1B of dimension n
 and substituting w = (z−z0)−1 gives
 S(z) = D + (z−z0)C0
 (
 In − (z−z0)A
 )−1B,
-7
-
---- Page 8 ---
 with In − (ζi −z0)A invertible at every regular point ζi (by minimality). Thus Wi −DX =
 (ζi −z0)C0(In − (ζi −z0)A)−1BX has column space contained in ran C0, whose dimension is at
 most n. Hence rank([W1 −DX,...,WL −DX]) ≤ n, proving the first inequality in (20). Let
@@ -455,6 +459,9 @@ H11 H12
 H∗ 12 H22
 )
 , H11 = PUHPU, H12 = −PUGPU⊥, H22 = −PU⊥GPU⊥.
+8
+
+--- Page 9 ---
 For any u = 1 ⊗v∈U,
 u∗Hu = L2∥v∥2 − ‖‖‖ L∑
 i=1
@@ -462,14 +469,10 @@ Wiv
 ‖‖‖ 2 = L2 v∗(Ik − ¯W∗ ¯W )v.
 Since every Wi is isometric, ∥ ¯Wv∥ ≤ L−1 ∑L i=1 ∥Wiv∥ = ∥v∥, so H11 ⪰ 0 and rank H11 =
 rank(Ik − ¯W∗ ¯W ). By strict convexity of the Euclidean norm, ∥ ¯Wv∥ = ∥v∥ holds if and only
-8
-
---- Page 9 ---
 if W1v = ··· = WLv =: w. Whenever u = 1 ⊗v ∈ ker H11, we have Wu = Lw and (Gu)i =
 W∗ i (Lw) = LW∗ i Wiv = Lv = ((JL ⊗Ik)u)i, so Hu = 0 and hence H∗ 12u = 0. Therefore
 ker H11 ⊆ ker H∗ 12, equivalently ran H12 ⊆ ran H11.
-Using the Moore–Penrose pseudoinverse H + 11 ⪰ 0, the block-triangular congruence
-(
+Using the Moore–Penrose pseudoinverse H + 11 ⪰ 0, the block-triangular congruence (
 I 0
 −H∗ 12H + 11 I
 )(
@@ -565,11 +568,11 @@ curve in U(N) whose Wigner–Smith proper delay matrix
 Q(θ) := −iS(eiθ)∗∂θS(eiθ) (32)
 is positive semidefinite for all θ∈ [0, 2π) (since S is contractive on D, the boundary derivative of
 I−S(reiθ)∗S(reiθ) ≥ 0 yields Q(θ) ⪰ 0, equivalently from (9) at z = w = eiθ). Its total trace
-action is quantized [20, 19, 17]:
+action is quantized [22, 20, 18]:
 ∫ 2π
 0
 tr Q(θ) dθ = 2π degMcM S. (33)
-To make our comparison with endpoint-only Grassmann speed limits [18, 2, 10] completely
+To make our comparison with endpoint-only Grassmann speed limits [19, 2, 11] completely
 self-contained, we prove the exact kπ orthogonal-arc lower bound directly from first principles.
 10
 
@@ -593,7 +596,7 @@ Kr(θ) := −i
 e−iαr U(θ) + IN )−1( e−iαr U(θ) −IN )
 is a real-analytic Hermitian matrix family whose eigenvalues κ(r) j (θ) correspond to unit-circle
 eigenvalues eiµ(r) j (θ) of U(θ) via κ(r) j (θ) = tan ( (µ(r) j (θ)−αr)/2 ) , i.e. µ(r) j (θ) = αr+2 arctan κ(r) j (θ) ∈
-(αr−π,αr +π). By Rellich’s theorem for real-analytic Hermitian families [15, Ch. II, §6.2], on each
+(αr−π,αr +π). By Rellich’s theorem for real-analytic Hermitian families [16, Ch. II, §6.2], on each
 [tr,tr+1] there exist real-analytic eigenphases µ(r) 1 (θ),...,µ(r) N (θ) and a real-analytic orthonormal
 eigenbasis u(r) 1 (θ),...,u(r) N (θ) such that U(θ)u(r) j (θ) = eiµ(r) j (θ)u(r) j (θ) (no global eigenvector gluing
 across subintervals is required).
@@ -610,13 +613,15 @@ j=1
 tr
 tr Q(θ) dθ.
 We now assemble N continuous nondecreasing lifted eigenphases λ1(θ) ≥λ2(θ) ≥···≥λN(θ)
-inductively across r = 0,...,M−1: set λj(t0) := 0. Given λ1(tr) ≥···≥λN(tr) with {eiλj (tr )} =
-spec U(tr) as multisets, match each µ(r) j (tr) to its partner in {λm(tr)} by adding the unique
-integer multiple 2πn(r) j so that the shifted branches ˜µ(r) j (θ) := µ(r) j (θ) + 2πn(r) j satisfy the multiset
-equality {˜µ(r) j (tr)} = {λm(tr)}. For θ∈ [tr,tr+1], define λ1(θ) ≥···≥λN(θ) as the nonincreasing
-sort of {˜µ(r) 1 (θ),..., ˜µ(r) N (θ)}. Because each ˜µ(r) j is nondecreasing on [tr,tr+1], their order statistics
-λj(θ) are continuous and nondecreasing on [tr,tr+1], hence λ1(θb) ≥···≥λN(θb) ≥ 0, and the
-telescoping sum across all M subintervals gives
+inductively across r = 0,...,M − 1: set λj(t0) := 0. Given λ1(tr) ≥ ··· ≥ λN(tr) with
+{eiλm(tr )}N m=1 = spec U(tr) as multisets, for each distinct eigenvalue ζ ∈ spec U(tr) of multiplicity
+d, both {eiλm(tr )} and {eiµ(r) j (tr )} contain ζ exactly d times; fixing any bijection between these d
+indices defines unique integers n(r) j ∈ Z such that the shifted branches ˜µ(r) j (θ) := µ(r) j (θ) + 2πn(r) j
+satisfy the exact multiset equality {˜µ(r) j (tr)}N j=1 = {λm(tr)}N m=1. For θ ∈ [tr,tr+1], define
+λ1(θ) ≥···≥ λN(θ) as the nonincreasing sort of {˜µ(r) 1 (θ),..., ˜µ(r) N (θ)}. Because each ˜µ(r) j is
+nondecreasing on [tr,tr+1], their order statistics λj(θ) are continuous and nondecreasing on
+[tr,tr+1], hence λ1(θb) ≥···≥ λN(θb) ≥ 0, and the telescoping sum across all M subintervals
+gives
 N∑
 j=1
 λj(θb) =
@@ -684,7 +689,8 @@ speed limits without enforcing global multi-node compatibility (see Figure 1a).
 thesis
 When the nodes are equally spaced on T, the canonical completion P0 diagonalizes in closed form
 and, in addition to the lurking-isometry synthesis of Proposition 2.1, admits a completely explicit
-zero-eigendecomposition finite-impulse-response (FIR) paraunitary lattice.
+zero-eigendecomposition finite-impulse-response (FIR) paraunitary Givens–delay lattice (in the
+spirit of paraunitary filter-bank factorizations [21]).
 Theorem 7.1 (Regular-polygon spectrum and closed-form FIR minimal synthesis). Let L≥ 2,
 k≥ 1, ω = e2πi/L, and ζj = ωj (j = 0,...,L− 1).
 1. The Cauchy–Pick kernel C in (11) is circulant with exact eigenvalues
@@ -771,8 +777,9 @@ At m = L− 1, L0(z)e0 = L−1/2(1,z,z2,...,zL−1)T. Evaluating at z = ωj and 
 (
 F∗ LL0(ωj)e0 ) r = 1 L L−1∑ c=0 ω−rcωjc = δrj,
 so Sreg(ωj)(e0 ⊗Ik) = ej ⊗Ik identically. For general isometric input and mutually orthogonal
-target frames X and W0,...,WL−1 in CN (N ≥Lk), choose constant unitaries Uin,Uout ∈U(N)
-mapping X ↦→e0 ⊗Ik and ej ⊗Ik ↦→Wj, and set Uout
+target frames X and W0,...,WL−1 in CN (N ≥ Lk), choose constant unitaries Uin,Uout ∈
+U(N) satisfying Uin(e0 ⊗ Ik) = X (so U∗ inX = e0 ⊗ Ik) and Uout(ej ⊗ Ik) = Wj, and set
+Uout
 (
 Sreg(z) ⊕IN−Lk
 )
@@ -787,7 +794,7 @@ exact minimal degree-k(L− 1) conservative realization with zero diagonal-block
 8 Formal verification and reproducible implementation audit
 All core theorems and algebraic witnesses are independently audited at three complementary
 layers, archived in the public MIT repository https://github.com/lluiseriksson/orthogona
-l-spectral-fanout-memory-v2 (tag v1.0.3):
+l-spectral-fanout-memory-v2 (tag v1.0.4):
 1. Standalone zero-Mathlib Lean 4.36.0 formalization (lean/OrthogonalFanoutMem
 oryV2.lean). Compiled with lean -DwarningAsError=true and audited via lean/Audit
 Axioms.lean: 25 theorems verified with 0 sorry, 0 warnings, 0 native_decide, and 0
@@ -858,9 +865,9 @@ Antipodal
 (L=2, k=1)
 Mercedes
 (L=3, k=1)
-Square
+Bal. square
 (L=4, k=1)
-Part. aligned
+Aligned
 (L=4, k=1)
 Antipodal
 (L=2, k=2)
@@ -922,7 +929,7 @@ AST-audited zero-float SymPy verifier (src/python/verify_zero_float.py), determi
 numerical audit and figure generator (src/python/numerical_audit_and_figures.py), frozen
 JSON outputs (data/), and pytest suite (tests/test_orthogonal_fanout_v2.py) are publicly
 released under the MIT license at https://github.com/lluiseriksson/orthogonal-spectra
-l-fanout-memory-v2 (tag v1.0.3).
+l-fanout-memory-v2 (tag v1.0.4).
 A Proof details for the finite-zero budget
 Write a rank-one Blaschke–Potapov factor as Fℓ(z) = IN + (bℓ(z) − 1)pℓ with rank pℓ = 1 and bℓ
 scalar Blaschke of degree 1. Treating t1,...,tn as formal scalar variables replacing b1(z),...,bn(z)
@@ -984,46 +991,51 @@ solution of the minimal rational interpolation problem. Linear Algebra and its A
 tion problem revisited. In Indefinite Inner Product Spaces, Schur Analysis, and Differential
 Equations, volume 263 of Operator Theory: Advances and Applications, pages 107–161.
 Birkhäuser, 2018.
-[5] Joseph A. Ball and Jeongook Kang. Matrix polynomial solutions of tangential Lagrange–
+[5] Joseph A. Ball, Israel Gohberg, and Leiba Rodman. Interpolation of Rational Matrix
+Functions, volume 45 of Operator Theory: Advances and Applications. Birkhäuser, Basel,
+1990.
+[6] Joseph A. Ball and Jeongook Kang. Matrix polynomial solutions of tangential Lagrange–
 Sylvester interpolation conditions of low McMillan degree. Linear Algebra and its Applications,
 137/138:699–746, 1990.
-[6] Joseph A. Ball and Jeongook Kim. Stability and McMillan degree for rational matrix
+[7] Joseph A. Ball and Jeongook Kim. Stability and McMillan degree for rational matrix
 interpolants. Linear Algebra and its Applications, 196:207–232, 1994.
-[7] Agulla Surya Bharath, Devanshu Singh Gaharwar, Kumar Appaiah, and Debasattam Pal.
+[8] Agulla Surya Bharath, Devanshu Singh Gaharwar, Kumar Appaiah, and Debasattam Pal.
 Design of discrete-time matrix all-pass filters using subspace Nevanlinna–Pick interpolation.
 Signal Processing, 204:108839, 2023.
-[8] Vladimir Bolotnikov and Harry Dym. On Boundary Interpolation for Matrix Valued Schur
+[9] Vladimir Bolotnikov and Harry Dym. On Boundary Interpolation for Matrix Valued Schur
 Functions, volume 181 of Memoirs of the American Mathematical Society. American Mathe-
 matical Society, 2006.
-[9] Lluis Eriksson. The action–memory diamond: Exact resource regions for passive matrix
+[10] Lluis Eriksson. The action–memory diamond: Exact resource regions for passive matrix
 networks. AIRR.SCIENCE, Record ARR-2026-1CYF5ZA33T9A2AD6, 2026.
-[10] LluisEriksson. Completecontinuousdelayregions, quantizedpassivememory, andPicktomog-
+[11] LluisEriksson. Completecontinuousdelayregions, quantizedpassivememory, andPicktomog-
 raphy for quantum networks. AIRR.SCIENCE, Record ARR-2026-5GGH8B5GDA89RRHX,
 2026.
-[11] Lluis Eriksson. Every spectral switch costs memory: Sharp robust Wigner–Smith speed limits
+[12] Lluis Eriksson. Every spectral switch costs memory: Sharp robust Wigner–Smith speed limits
 for passive quantum networks. AIRR.SCIENCE, Record ARR-2026-6352FQW52B9AGB8Z,
 2026.
-[12] Lluis Eriksson. Lossless calibration is stored memory: A topological McMillan-degree and
-Wigner–Smith law for passive quantum networks. AIRR.SCIENCE, Record ARR-2026-
-07EH3CZRD89YC8JN (v2), 2026.
 17
 
 --- Page 18 ---
-[13] Andrea Gombani and György Michaletzky. On the Nevanlinna–Pick interpolation problem:
+[13] Lluis Eriksson. Lossless calibration is stored memory: A topological McMillan-degree and
+Wigner–Smith law for passive quantum networks. AIRR.SCIENCE, Record ARR-2026-
+07EH3CZRD89YC8JN (v2), 2026.
+[14] Andrea Gombani and György Michaletzky. On the Nevanlinna–Pick interpolation problem:
 Analysis of the McMillan degree of the solutions. Linear Algebra and its Applications,
 425:486–517, 2007.
-[14] John E. Gough and Guofeng Zhang. On realization theory of quantum linear systems.
+[15] John E. Gough and Guofeng Zhang. On realization theory of quantum linear systems.
 Automatica, 59:139–151, 2015.
-[15] Tosio Kato. Perturbation Theory for Linear Operators. Classics in Mathematics. Springer-
+[16] Tosio Kato. Perturbation Theory for Linear Operators. Classics in Mathematics. Springer-
 Verlag, Berlin, 2nd (reprint) edition, 1995.
-[16] Brockway McMillan. Introduction to formal realizability theory—I. Bell System Technical
+[17] Brockway McMillan. Introduction to formal realizability theory—I. Bell System Technical
 Journal, 31(2):217–279, 1952.
-[17] V. P. Potapov. The multiplicative structure of J-contractive matrix functions. Trudy
+[18] V. P. Potapov. The multiplicative structure of J-contractive matrix functions. Trudy
 Moskovskogo Matematicheskogo Obshchestva, 4:125–236, 1955. In Russian; English translation
 in AMS Translations, Series 2, Vol. 15, pp. 131–243, 1960.
-[18] Li Qiu, Yanxia Zhang, and Chi-Kwong Li. Unitarily invariant metrics on the Grassmann
+[19] Li Qiu, Yanxia Zhang, and Chi-Kwong Li. Unitarily invariant metrics on the Grassmann
 space. SIAM Journal on Matrix Analysis and Applications, 27(2):507–531, 2005.
-[19] Felix T. Smith. Lifetime matrix in collision theory. Physical Review, 118(1):349–356, 1960.
-[20] Eugene P. Wigner. Lower limit for the energy derivative of the scattering phase shift. Physical
+[20] Felix T. Smith. Lifetime matrix in collision theory. Physical Review, 118(1):349–356, 1960.
+[21] P. P. Vaidyanathan. Multirate Systems and Filter Banks. Prentice Hall, Englewood Cliffs,
+NJ, 1993.
+[22] Eugene P. Wigner. Lower limit for the energy derivative of the scattering phase shift. Physical
 Review, 98(1):145–147, 1955.
 18

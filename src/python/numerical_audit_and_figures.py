@@ -453,8 +453,8 @@ def generate_figures() -> None:
     labels = [
         "Antipodal\n(L=2, k=1)",
         "Mercedes\n(L=3, k=1)",
-        "Square\n(L=4, k=1)",
-        "Part. aligned\n(L=4, k=1)",
+        "Bal. square\n(L=4, k=1)",
+        "Aligned\n(L=4, k=1)",
         "Antipodal\n(L=2, k=2)",
         "Mixed\n(L=3, k=2)",
     ]

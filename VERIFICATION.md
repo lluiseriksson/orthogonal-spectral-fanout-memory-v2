@@ -2,7 +2,7 @@
 
 - **Manuscript:** *Orthogonal Spectral Fan-Out Costs $k(L-1)$ States: A Global Memory Law Beyond Pairwise Routing*
 - **Canonical URL:** https://airr.science/papers/ARR-2026-1WXCVX96S68GA9VK/
-- **Repository:** https://github.com/lluiseriksson/orthogonal-spectral-fanout-memory-v2 (`v1.0.3`)
+- **Repository:** https://github.com/lluiseriksson/orthogonal-spectral-fanout-memory-v2 (`v1.0.4`)
 - **Verification Date:** 2026-12-05
 
 ## 1. Standalone Zero-Mathlib Lean 4.36.0 Verification (`L2`)
