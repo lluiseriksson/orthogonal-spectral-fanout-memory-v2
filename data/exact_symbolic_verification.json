@@ -1,0 +1,197 @@
+{
+  "regular_polygons": {
+    "2": {
+      "spectrum": [
+        0,
+        1
+      ],
+      "rank_P0": 1,
+      "stein_residual_exact_zero": true
+    },
+    "3": {
+      "spectrum": [
+        0,
+        1,
+        2
+      ],
+      "rank_P0": 2,
+      "stein_residual_exact_zero": true
+    },
+    "4": {
+      "spectrum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rank_P0": 3,
+      "stein_residual_exact_zero": true
+    },
+    "5": {
+      "spectrum": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rank_P0": 4,
+      "stein_residual_exact_zero": true
+    },
+    "6": {
+      "spectrum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rank_P0": 5,
+      "stein_residual_exact_zero": true
+    },
+    "8": {
+      "spectrum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rank_P0": 7,
+      "stein_residual_exact_zero": true
+    },
+    "10": {
+      "spectrum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rank_P0": 9,
+      "stein_residual_exact_zero": true
+    },
+    "12": {
+      "spectrum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "rank_P0": 11,
+      "stein_residual_exact_zero": true
+    }
+  },
+  "nonuniform_pythagorean": {
+    "nodes": [
+      "1",
+      "3/5 + 4*I/5",
+      "5/13 + 12*I/13",
+      "-1"
+    ],
+    "stein_symbolic_exact_zero": true,
+    "charpoly": "x**4 - 1385*x**2/72 + 10985/2304",
+    "discriminant_nonzero": true,
+    "lambda_min_strictly_negative_and_simple": true
+  },
+  "inertia_centered_frame": {
+    "antipodal_L2_k1": {
+      "L": 2,
+      "k": 1,
+      "rank_G": 1,
+      "span_bound": 0,
+      "nu_minus": 1,
+      "rank_Wc": 1,
+      "nu_plus": 1,
+      "excess_over_span_bound": 1
+    },
+    "mercedes_benz_L3_k1": {
+      "L": 3,
+      "k": 1,
+      "rank_G": 2,
+      "span_bound": 1,
+      "nu_minus": 2,
+      "rank_Wc": 2,
+      "nu_plus": 1,
+      "excess_over_span_bound": 1
+    },
+    "balanced_square_L4_k1": {
+      "L": 4,
+      "k": 1,
+      "rank_G": 2,
+      "span_bound": 1,
+      "nu_minus": 2,
+      "rank_Wc": 2,
+      "nu_plus": 1,
+      "excess_over_span_bound": 1
+    },
+    "partially_aligned_L4_k1": {
+      "L": 4,
+      "k": 1,
+      "rank_G": 3,
+      "span_bound": 2,
+      "nu_minus": 2,
+      "rank_Wc": 2,
+      "nu_plus": 1,
+      "excess_over_span_bound": 0
+    },
+    "antipodal_L2_k2": {
+      "L": 2,
+      "k": 2,
+      "rank_G": 2,
+      "span_bound": 0,
+      "nu_minus": 2,
+      "rank_Wc": 2,
+      "nu_plus": 2,
+      "excess_over_span_bound": 2
+    },
+    "mixed_common_and_balanced_L3_k2": {
+      "L": 3,
+      "k": 2,
+      "rank_G": 3,
+      "span_bound": 1,
+      "nu_minus": 2,
+      "rank_Wc": 2,
+      "nu_plus": 1,
+      "excess_over_span_bound": 1
+    }
+  },
+  "exact_minimal_colligations": {
+    "L2_k1": {
+      "degree": 1,
+      "det_S": "z",
+      "tr_Q_theta": "1",
+      "arc_action_exact": "pi",
+      "total_action_exact": "2*pi",
+      "unitary_all_theta": true
+    },
+    "L4_k1": {
+      "degree": 3,
+      "det_S": "I*z**3",
+      "det_degree_exact": 3,
+      "tr_Q_theta": "3",
+      "total_action_exact": "6*pi",
+      "endpoint_action_sum_lower": "4*pi",
+      "excess_action_exact": "2*pi",
+      "unitary_all_theta": true,
+      "interpolation_exact_all_4_nodes": true
+    }
+  }
+}

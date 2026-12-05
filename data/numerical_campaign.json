@@ -1,0 +1,138 @@
+{
+  "regular_polygon_L2_to_24_max_spec_err": 1.4210854715202004e-14,
+  "arbitrary_384_max_stein_residual": 5.265539078157409e-13,
+  "arbitrary_384_max_psd_violation": 1.1368683772161603e-12,
+  "arbitrary_384_rank_failures": 0,
+  "arbitrary_384_min_simple_eigenvalue_gap": 1.00555280456841,
+  "extreme_spacing_fixtures": [
+    {
+      "node_gap_rad": 0.001,
+      "stein_residual": 1.2710580923607281e-13,
+      "min_eig_P0": -7.653847341649916e-14,
+      "second_eig_P0": 999.4233582566231,
+      "rank_P0": 3,
+      "lambda_min_simple": true
+    },
+    {
+      "node_gap_rad": 1e-05,
+      "stein_residual": 1.6269535827289538e-11,
+      "min_eig_P0": -4.014064293222973e-11,
+      "second_eig_P0": 99999.42265681416,
+      "rank_P0": 3,
+      "lambda_min_simple": true
+    },
+    {
+      "node_gap_rad": 1e-07,
+      "stein_residual": 1.8850355853980876e-16,
+      "min_eig_P0": -5.620504062165001e-23,
+      "second_eig_P0": 9999999.422649797,
+      "rank_P0": 3,
+      "lambda_min_simple": true
+    },
+    {
+      "node_gap_rad": 1e-09,
+      "stein_residual": 1.3328003749250115e-07,
+      "min_eig_P0": 0.0,
+      "second_eig_P0": 999999999.4226496,
+      "rank_P0": 3,
+      "lambda_min_simple": true
+    }
+  ],
+  "minimal_colligations": [
+    {
+      "L": 3,
+      "k": 1,
+      "pairwise_degree": 1,
+      "endpoint_action_bound": 2,
+      "exact_degree": 2,
+      "controllability_rank": 2,
+      "observability_rank": 2,
+      "spectral_radius_A": 0.16184696522276842,
+      "gram_err": 5.72111036763622e-16,
+      "colligation_unitarity_err": 6.761443954969725e-16,
+      "max_S_unitarity_err": 1.0457929938202526e-15,
+      "max_interpolation_err": 6.022564186780235e-16,
+      "lambda_min_gap": 1.002650969904311
+    },
+    {
+      "L": 4,
+      "k": 1,
+      "pairwise_degree": 1,
+      "endpoint_action_bound": 2,
+      "exact_degree": 3,
+      "controllability_rank": 3,
+      "observability_rank": 3,
+      "spectral_radius_A": 0.3570152249751856,
+      "gram_err": 3.554929708770828e-15,
+      "colligation_unitarity_err": 1.4013974555307215e-15,
+      "max_S_unitarity_err": 3.843647941190348e-15,
+      "max_interpolation_err": 1.7321109667546545e-15,
+      "lambda_min_gap": 1.0164214122442372
+    },
+    {
+      "L": 5,
+      "k": 1,
+      "pairwise_degree": 1,
+      "endpoint_action_bound": 3,
+      "exact_degree": 4,
+      "controllability_rank": 4,
+      "observability_rank": 4,
+      "spectral_radius_A": 0.46050269115495773,
+      "gram_err": 3.4991958248520315e-15,
+      "colligation_unitarity_err": 1.7675210657884051e-15,
+      "max_S_unitarity_err": 4.2900157715131735e-15,
+      "max_interpolation_err": 2.976461975639853e-15,
+      "lambda_min_gap": 1.0360065146977107
+    },
+    {
+      "L": 4,
+      "k": 2,
+      "pairwise_degree": 2,
+      "endpoint_action_bound": 4,
+      "exact_degree": 6,
+      "controllability_rank": 6,
+      "observability_rank": 6,
+      "spectral_radius_A": 0.35701522497518595,
+      "gram_err": 6.210621523066919e-15,
+      "colligation_unitarity_err": 1.7980211455977106e-15,
+      "max_S_unitarity_err": 3.3512874731684047e-15,
+      "max_interpolation_err": 2.1781111381090456e-15,
+      "lambda_min_gap": 1.0164214122442372
+    },
+    {
+      "L": 5,
+      "k": 2,
+      "pairwise_degree": 2,
+      "endpoint_action_bound": 5,
+      "exact_degree": 8,
+      "controllability_rank": 8,
+      "observability_rank": 8,
+      "spectral_radius_A": 0.46050269115495807,
+      "gram_err": 9.767063121084973e-15,
+      "colligation_unitarity_err": 1.688944967284383e-15,
+      "max_S_unitarity_err": 4.0441341496714195e-15,
+      "max_interpolation_err": 3.638270606784496e-15,
+      "lambda_min_gap": 1.0360065146977107
+    }
+  ],
+  "noisy_1024_false_certificates": 0,
+  "noisy_1024_missed_full_certificates": 0,
+  "near_orthogonal_512_failures": 0,
+  "near_orthogonal_512_max_dev": 0.16797411822415956,
+  "strict_boundary_fixture": {
+    "L": 4,
+    "k": 2,
+    "dev": 0.999999,
+    "nu_minus": 6,
+    "expected": 6
+  },
+  "equality_boundary_fixture": {
+    "L": 4,
+    "k": 2,
+    "dev": 1.0,
+    "nu_minus": 4,
+    "expected": 4
+  },
+  "theorem_4_2_random_512_mismatches": 0,
+  "gauge_invariant_gram_noisy_512_false_certs": 0
+}

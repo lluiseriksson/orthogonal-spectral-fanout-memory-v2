@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, formalization, or verification code, please cite the canonical AIRR record."
+type: software
+title: "Orthogonal Spectral Fan-Out Costs k(L-1) States: A Global Memory Law Beyond Pairwise Routing"
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: editor@airr.science
+version: "v1.0.0"
+date-released: "2026-12-05"
+license: MIT
+url: "https://airr.science/papers/ARR-2026-1WXCVX96S68GA9VK/"
+repository-code: "https://github.com/lluiseriksson/orthogonal-spectral-fanout-memory-v2"
+keywords:
+  - rational inner matrix
+  - McMillan degree
+  - boundary Nevanlinna-Pick interpolation
+  - Stein identity
+  - matrix inertia
+  - Wigner-Smith delay
+  - passive network
